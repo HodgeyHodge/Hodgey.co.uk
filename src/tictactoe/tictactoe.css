@@ -36,9 +36,20 @@ body {
 }
 
 #tictactoe-board {
+    position: relative;
     display: flex;
     flex-direction: column;
     z-index: 1;
+}
+
+#tictactoe-win-line {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 100%;
 }
 
 .tictactoe-row {

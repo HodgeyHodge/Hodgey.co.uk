@@ -23,11 +23,13 @@ const opponents = {
         description: "just plays randomly",
         pic: "Dani.png",
         move: function () {
-            const allMoves = Object.keys(Game.data[Game.ply()][positionId(Game.grid)[1]]["w"])
-                .concat(Object.keys(Game.data[Game.ply()][positionId(Game.grid)[1]]["d"]))
-                .concat(Object.keys(Game.data[Game.ply()][positionId(Game.grid)[1]]["l"]));
+            p = Game.ply()
+            id = positionId(Game.grid);
+            const allMoves = Object.keys(Game.data[p][id[1]]["w"])
+                .concat(Object.keys(Game.data[p][id[1]]["d"]))
+                .concat(Object.keys(Game.data[p][id[1]]["l"]));
             let move = allMoves[Math.floor(Math.random() * Object.keys(allMoves).length)];
-            return interpretMove(move, positionId(Game.grid)[0]);
+            return interpretMove(move, id[0]);
         },
         quotes: {
             "asking": "Would you like to go first?",
@@ -44,21 +46,23 @@ const opponents = {
         description: "plays competitively",
         pic: "Barney.png",
         move: function () {
-            w = Object.keys(Game.data[Game.ply()][positionId(Game.grid)[1]]["w"]);
-            d = Object.keys(Game.data[Game.ply()][positionId(Game.grid)[1]]["d"]);
-            l = Object.keys(Game.data[Game.ply()][positionId(Game.grid)[1]]["l"]);
+            p = Game.ply()
+            id = positionId(Game.grid);
+            w = Object.keys(Game.data[p][id[1]]["w"]);
+            d = Object.keys(Game.data[p][id[1]]["d"]);
+            l = Object.keys(Game.data[p][id[1]]["l"]);
 
             if (w.length > 0) {
                 let move = w[Math.floor(Math.random() * w.length)];
-                return interpretMove(move, positionId(Game.grid)[0]);
+                return interpretMove(move, id[0]);
             }
             else if (d.length > 0) {
                 let move = d[Math.floor(Math.random() * d.length)];
-                return interpretMove(move, positionId(Game.grid)[0]);
+                return interpretMove(move, id[0]);
             }
             else if (l.length > 0) {
                 let move = l[Math.floor(Math.random() * l.length)];
-                return interpretMove(move, positionId(Game.grid)[0]);
+                return interpretMove(move, id[0]);
             }
         },
         quotes: {
@@ -76,21 +80,23 @@ const opponents = {
         description: "does his best to let you win",
         pic: "Me.png",
         move: function () {
-            w = Object.keys(Game.data[Game.ply()][positionId(Game.grid)[1]]["w"]);
-            d = Object.keys(Game.data[Game.ply()][positionId(Game.grid)[1]]["d"]);
-            l = Object.keys(Game.data[Game.ply()][positionId(Game.grid)[1]]["l"]);
+            p = Game.ply()
+            id = positionId(Game.grid);
+            w = Object.keys(Game.data[p][id[1]]["w"]);
+            d = Object.keys(Game.data[p][id[1]]["d"]);
+            l = Object.keys(Game.data[p][id[1]]["l"]);
 
             if (l.length > 0) {
                 let move = l[Math.floor(Math.random() * l.length)];
-                return interpretMove(move, positionId(Game.grid)[0]);
+                return interpretMove(move, id[0]);
             }
             else if (d.length > 0) {
                 let move = d[Math.floor(Math.random() * d.length)];
-                return interpretMove(move, positionId(Game.grid)[0]);
+                return interpretMove(move, id[0]);
             }
             else if (w.length > 0) {
                 let move = w[Math.floor(Math.random() * w.length)];
-                return interpretMove(move, positionId(Game.grid)[0]);
+                return interpretMove(move, id[0]);
             }
         },
         quotes: {
@@ -131,18 +137,20 @@ let Game = {
     },
 
     redraw: function () {
-        document.getElementById(`tictactoe-opponents-statement`).dataset.opponent = this.opponent;
-        document.getElementById(`tictactoe-opponents-statement`).innerText = this.opponents[this.opponent].quotes[this.mood];
+        const statement = document.getElementById(`tictactoe-opponents-statement`);
+        statement.dataset.opponent = this.opponent;
+        statement.innerText = this.opponents[this.opponent].quotes[this.mood];
 
+        const winLine = document.getElementById("tictactoe-win-line");
         if (this.winLine) {
-            document.getElementById(`tictactoe-board`).style.background = `url(${ImagePath}/W${this.winLine}.png) no-repeat 0 0`;
-            document.getElementById(`tictactoe-board`).style.backgroundSize = "100%";
+            winLine.style.backgroundImage = `url(${ImagePath}/W${this.winLine}.png)`;
         } else {
-            document.getElementById(`tictactoe-board`).style.background = "";
+            winLine.style.backgroundImage = "";
         }
 
-        document.getElementById(`tictactoe-side-panel`).style.background = `url(${ImagePath}/${this.opponents[this.opponent].pic}) no-repeat 0 0`;
-        document.getElementById(`tictactoe-side-panel`).style.backgroundSize = "100%";
+        const sidePanel = document.getElementById(`tictactoe-side-panel`);
+        sidePanel.style.background = `url(${ImagePath}/${this.opponents[this.opponent].pic}) no-repeat 0 0`;
+        sidePanel.style.backgroundSize = "100%";
         for (let cell = 0; cell < 9; cell++) {
             if (this.grid[cell]) {
                 document.querySelector(`.tictactoe-cell[data-id="${cell}"]`).style.background = `url(${ImagePath}/${Glyphs[this.grid[cell]]}.png) no-repeat 0 0`;
